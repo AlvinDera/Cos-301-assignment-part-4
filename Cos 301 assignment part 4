@@ -1,0 +1,119 @@
+#include <iostream>
+#include <algorithm>
+using namespace std;
+
+// ------------------- LINEAR SEARCH -------------------
+int linearSearch(int arr[], int size, int key) {
+    for (int i = 0; i < size; i++) {
+        if (arr[i] == key)
+            return i;
+    }
+    return -1;
+}
+
+// ------------------- BINARY SEARCH -------------------
+int binarySearchFunc(int arr[], int size, int key) {
+    int left = 0, right = size - 1;
+
+    while (left <= right) {
+        int mid = (left + right) / 2;
+
+        if (arr[mid] == key)
+            return mid;
+        else if (arr[mid] < key)
+            left = mid + 1;
+        else
+            right = mid - 1;
+    }
+    return -1;
+}
+
+// --------------------- MAIN PROGRAM -------------------
+int main() {
+    int scores[10];
+    int sum = 0;
+
+    // --- TASK 1: INPUT SCORES + AVERAGE ---
+    cout << "Enter 10 student scores:\n";
+    for (int i = 0; i < 10; i++) {
+        cin >> scores[i];
+        sum += scores[i];
+    }
+
+    double average = sum / 10.0;
+
+    cout << "\nSum = " << sum << endl;
+    cout << "Average = " << average << endl;
+
+
+    // --- TASK 2: INSERT NEW SCORE IN 5TH POSITION ---
+    int newScore;
+    cout << "\nEnter a new score to insert at the 5th position: ";
+    cin >> newScore;
+
+    int newArray[11];
+    for (int i = 0; i < 11; i++) {
+        if (i < 4)
+            newArray[i] = scores[i];
+        else if (i == 4)
+            newArray[i] = newScore;
+        else
+            newArray[i] = scores[i - 1];
+    }
+
+    cout << "Array after insertion: ";
+    for (int i = 0; i < 11; i++)
+        cout << newArray[i] << " ";
+    cout << endl;
+
+
+    // --- TASK 3: DELETE LOWEST SCORE ---
+    int minValue = newArray[0];
+    int minIndex = 0;
+
+    for (int i = 1; i < 11; i++) {
+        if (newArray[i] < minValue) {
+            minValue = newArray[i];
+            minIndex = i;
+        }
+    }
+
+    int finalArray[10]; // after deletion
+    for (int i = 0, j = 0; i < 11; i++) {
+        if (i != minIndex) {
+            finalArray[j] = newArray[i];
+            j++;
+        }
+    }
+
+    cout << "\nArray after deleting lowest score (" << minValue << "): ";
+    for (int i = 0; i < 10; i++)
+        cout << finalArray[i] << " ";
+    cout << endl;
+
+
+    // --- TASK 4: LINEAR & BINARY SEARCH ---
+    int key;
+    cout << "\nEnter a score to search: ";
+    cin >> key;
+
+    // Linear Search
+    int linearPos = linearSearch(finalArray, 10, key);
+    if (linearPos != -1)
+        cout << "Linear Search: Score found at position " << linearPos << endl;
+    else
+        cout << "Linear Search: Score not found\n";
+
+    // Binary Search requires sorted array
+    int sortedArray[10];
+    for (int i = 0; i < 10; i++) sortedArray[i] = finalArray[i];
+    sort(sortedArray, sortedArray + 10);
+
+    int binaryPos = binarySearchFunc(sortedArray, 10, key);
+    if (binaryPos != -1)
+        cout << "Binary Search: Score found at sorted position " << binaryPos << endl;
+    else
+        cout << "Binary Search: Score not found\n";
+
+    return 0;
+}
